@@ -1,0 +1,29 @@
+{
+  "name": "nagare-server",
+  "version": "0.1.0",
+  "description": "REST API Nagare (Node.js, Express, MongoDB)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "belajar:modul": "node playground/01-halo-modul.js",
+    "belajar:eventloop": "node playground/02-event-loop.js",
+    "belajar:promise": "node playground/03-promise.js",
+    "belajar:async": "node playground/04-async-await.js",
+    "belajar:file": "node playground/05-baca-file.js",
+    "belajar:env": "node --env-file=.env playground/06-environment.js",
+    "tantangan": "node challenge/urutkan-tugas.js",
+    "tantangan:tes": "node --test challenge/urutkan-tugas.test.js",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "cek:rahasia": "node scripts/cek-rahasia.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^16.0.0",
+    "prettier": "^3.0.0"
+  }
+}

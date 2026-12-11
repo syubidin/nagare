@@ -1,0 +1,14 @@
+[
+  { "id": 1, "judul": "Susun bab 4 evaluasi performa API", "prioritas": "sedang", "tenggat": "2026-12-15", "selesai": false },
+  { "id": 2, "judul": "Validasi kuesioner responden bersama pembimbing", "prioritas": "mendesak", "tenggat": "2026-12-06", "selesai": false },
+  { "id": 3, "judul": "Rapikan daftar pustaka format IEEE", "prioritas": "sedang", "tenggat": "2026-12-18", "selesai": false },
+  { "id": 4, "judul": "Cadangkan data wawancara ke repositori kampus", "prioritas": "rendah", "tenggat": "2026-12-22", "selesai": false },
+  { "id": 5, "judul": "Finalisasi kontrak endpoint OpenAPI v1", "prioritas": "tinggi", "tenggat": "2026-12-08", "selesai": true },
+  { "id": 6, "judul": "Rancang wireframe beranda dan papan utama", "prioritas": "tinggi", "tenggat": "2026-12-12", "selesai": false },
+  { "id": 7, "judul": "Uji konkurensi pemindahan tugas antar kolom", "prioritas": "tinggi", "tenggat": "2026-12-13", "selesai": false },
+  { "id": 8, "judul": "Konfigurasi MongoDB Atlas dan indeks awal", "prioritas": "sedang", "tenggat": "2026-12-05", "selesai": true },
+  { "id": 9, "judul": "Baca ulang catatan rapat pembimbing", "prioritas": "rendah", "tenggat": null, "selesai": false },
+  { "id": 10, "judul": "Siapkan data contoh untuk demo", "prioritas": "sedang", "tenggat": "2026-12-15", "selesai": false },
+  { "id": 11, "judul": "Perbaiki pesan error saat login gagal", "prioritas": "mendesak", "tenggat": null, "selesai": false },
+  { "id": 12, "judul": "Tambah rate limit pada rute /auth", "prioritas": "tinggi", "tenggat": "2026-12-12", "selesai": false }
+]

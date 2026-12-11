@@ -1,0 +1,24 @@
+# Dependensi: besar dan bisa dipasang ulang dengan `npm install`
+node_modules/
+
+# Rahasia: JANGAN PERNAH di-commit
+.env
+.env.*
+!.env.example
+
+# Hasil build dan laporan
+dist/
+build/
+coverage/
+
+# Log
+*.log
+npm-debug.log*
+
+# File sampah sistem operasi
+.DS_Store
+Thumbs.db
+
+# Pengaturan pribadi editor (kecuali yang sengaja kita bagikan)
+.vscode/*
+!.vscode/extensions.json
