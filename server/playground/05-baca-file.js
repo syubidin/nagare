@@ -36,5 +36,5 @@ console.log(`Terbaca ${tugas.length} tugas. Tiga pertama:`);
 console.table(tugas.slice(0, 3));
 
 // ----- COBA SENDIRI -----
-// a) Ubah nama file di lokasiFile menjadi 'tidak-ada.json'. Pesan error apa yang muncul?
-// b) Buka tugas.json, hapus satu koma sehingga JSON-nya rusak, lalu jalankan lagi. (Lalu perbaiki!)
+// a) Ubah nama file di lokasiFile menjadi 'tidak-ada.json'. Pesan error apa yang muncul? (ditangkap oleh blok catch, dan menampilkan pesan "File tidak ditemukan: ...")
+// b) Buka tugas.json, hapus satu koma sehingga JSON-nya rusak, lalu jalankan lagi. (hasilnya adalah error SyntaxError, dan menampilkan pesan "Isi file bukan JSON yang valid: ...") (Lalu perbaiki!)

@@ -13,7 +13,7 @@ async function ambilPapan(id) {
   await tunggu(200);
   return { id, nama: 'Proyek Skripsi' };
 }
-async function ambilAnggota(id) {
+async function ambilAnggota() {
   await tunggu(200);
   return [{ nama: 'Raka' }, { nama: 'Sinta' }];
 }
@@ -48,12 +48,14 @@ console.log(`Lambat: ${Date.now() - t0} ms`);
 t0 = Date.now();
 const data = await muatPapanCepat('papan-1');
 console.log(`Cepat : ${Date.now() - t0} ms`);
-console.log(`Hasil: papan "${data.papan.nama}", ${data.anggota.length} anggota, ${data.tugas.length} tugas`);
+console.log(
+  `Hasil: papan "${data.papan.nama}", ${data.anggota.length} anggota, ${data.tugas.length} tugas`,
+);
 
 // 3) Error ditangani dengan try / catch, sama seperti kode biasa.
 console.log('\n--- Menangani error ---');
 try {
-  await muatPapanCepat('papan-rusak');
+  await muatPapanCepat('papan-1');
   console.log('Baris ini tidak tercapai');
 } catch (err) {
   console.log('Ditangkap:', err.message);
@@ -78,6 +80,6 @@ for (const n of daftar) {
 console.log('Sekarang baris ini baru tercetak setelah semuanya selesai.');
 
 // ----- COBA SENDIRI -----
-// a) Di muatPapanCepat, hilangkan kata `await` di depan Promise.all. Apa isi variabel `papan`?
+// a) Di muatPapanCepat, hilangkan kata `await` di depan Promise.all. Apa isi variabel `papan`? (isinya adalah Promise, karena fungsi async selalu mengembalikan Promise. Jadi kita harus menunggu Promise itu selesai untuk mendapatkan hasilnya.)
 //    (Petunjuk: tambahkan console.log(papan).) Itulah arti "Promise belum selesai".
-// b) Ubah 'papan-rusak' menjadi 'papan-1'. Apakah blok catch masih berjalan?
+// b) Ubah 'papan-rusak' menjadi 'papan-1'. Apakah blok catch masih berjalan? (tidak, karena kondisi if di ambilTugas tidak terpenuhi, jadi tidak dilempar error)

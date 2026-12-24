@@ -6,11 +6,20 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { urutkanTugas } from './urutkan-tugas.js';
 
-const t = (id, judul, prioritas, tenggat, selesai = false) => ({ id, judul, prioritas, tenggat, selesai });
+const t = (id, judul, prioritas, tenggat, selesai = false) => ({
+  id,
+  judul,
+  prioritas,
+  tenggat,
+  selesai,
+});
 const idHasil = (daftar) => urutkanTugas(daftar).map((x) => x.id);
 
 test('tugas yang belum selesai tampil sebelum yang sudah selesai', () => {
-  const data = [t(1, 'A', 'mendesak', '2026-12-01', true), t(2, 'B', 'rendah', '2026-12-30', false)];
+  const data = [
+    t(1, 'A', 'mendesak', '2026-12-01', true),
+    t(2, 'B', 'rendah', '2026-12-30', false),
+  ];
   assert.deepEqual(idHasil(data), [2, 1]);
 });
 
@@ -25,18 +34,30 @@ test('prioritas: mendesak > tinggi > sedang > rendah', () => {
 });
 
 test('tenggat terdekat lebih dulu', () => {
-  const data = [t(1, 'A', 'sedang', '2026-12-20'), t(2, 'B', 'sedang', '2026-12-05'), t(3, 'C', 'sedang', '2026-12-10')];
+  const data = [
+    t(1, 'A', 'sedang', '2026-12-20'),
+    t(2, 'B', 'sedang', '2026-12-05'),
+    t(3, 'C', 'sedang', '2026-12-10'),
+  ];
   assert.deepEqual(idHasil(data), [2, 3, 1]);
 });
 
 test('tanpa tenggat (null) ditaruh paling akhir dalam kelompoknya', () => {
-  const data = [t(1, 'A', 'sedang', null), t(2, 'B', 'sedang', '2026-12-31'), t(3, 'C', 'rendah', '2026-12-01')];
+  const data = [
+    t(1, 'A', 'sedang', null),
+    t(2, 'B', 'sedang', '2026-12-31'),
+    t(3, 'C', 'rendah', '2026-12-01'),
+  ];
   // kelompok "sedang": B (ada tenggat) dulu, lalu A (null); "rendah" menyusul.
   assert.deepEqual(idHasil(data), [2, 1, 3]);
 });
 
 test('jika semua sama, urutkan judul sesuai abjad tanpa membedakan huruf besar dan kecil', () => {
-  const data = [t(1, 'cuci', 'sedang', null), t(2, 'Bakar', 'sedang', null), t(3, 'adon', 'sedang', null)];
+  const data = [
+    t(1, 'cuci', 'sedang', null),
+    t(2, 'Bakar', 'sedang', null),
+    t(3, 'adon', 'sedang', null),
+  ];
   assert.deepEqual(idHasil(data), [3, 2, 1]);
 });
 

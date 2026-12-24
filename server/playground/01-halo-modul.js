@@ -12,9 +12,10 @@
 // 2) Default import: tanpa kurung kurawal, dan namanya bebas.
 // 3) Di Node.js, path file relatif WAJIB lengkap dengan ekstensi `.js`. (Berbeda dari kebanyakan
 //    tutorial React yang boleh menulis './lib/sapa' saja.)
-import hitungMundur, { sapa, NAMA_APLIKASI } from './lib/sapa.js';
+import hitungMundur, { sapa, selamatPagi, NAMA_APLIKASI } from './lib/sapa.js';
 
-console.log(sapa('Raka'));
+console.log(sapa('Syuby'));
+console.log(selamatPagi());
 console.log('Nama aplikasi:', NAMA_APLIKASI);
 console.log('Hitung mundur dari 5:', hitungMundur(5));
 

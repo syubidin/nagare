@@ -6,6 +6,10 @@ export function sapa(nama) {
   return `Halo, ${nama}! Selamat datang di Nagare.`;
 }
 
+export function selamatPagi() {
+  return `Selamat pagi! Semoga harimu menyenangkan.`;
+}
+
 export const NAMA_APLIKASI = 'Nagare';
 
 // Default export: satu "bintang utama" per file. Saat diimpor, kita bebas memberi nama apa saja.

@@ -81,7 +81,9 @@ console.log('  port         :', config.port);
 console.log('  clientOrigin :', config.clientOrigin);
 
 // Aturan 3: JANGAN pernah mencetak nilai rahasia. Cukup tunjukkan bahwa ia terpasang.
-console.log(`  jwtSecret    : terpasang (${config.jwtSecret.length} karakter, nilainya disembunyikan)`);
+console.log(
+  `  jwtSecret    : terpasang (${config.jwtSecret.length} karakter, nilainya disembunyikan)`,
+);
 // BAHAYA, jangan lakukan:  console.log(process.env)  atau  console.log(config)
 // Log sering disimpan, dikirim ke layanan lain, dan dibaca banyak orang.
 
@@ -89,7 +91,8 @@ console.log(`  jwtSecret    : terpasang (${config.jwtSecret.length} karakter, ni
 // Aturan 4: pesan error bisa "membocorkan" rahasia tanpa sengaja. Contoh nyata: kegagalan
 // koneksi MongoDB kerap menyertakan connection string LENGKAP beserta passwordnya. Kita belajar
 // menyamarkannya sebelum dicatat. (Alamat di bawah PALSU dan sengaja dirakit dari potongan.)
-const alamatPalsu = 'mongodb+srv://' + 'pengguna:katasandi123' + '@cluster0.contoh.mongodb.net/nagare';
+const alamatPalsu =
+  'mongodb+srv://' + 'pengguna:katasandi123' + '@cluster0.contoh.mongodb.net/nagare';
 
 function sembunyikanKredensial(teks) {
   // Ganti bagian "user:password@" pada alamat apa pun yang berawalan skema://
@@ -102,8 +105,8 @@ console.log('Sesudah disamarkan:', sembunyikanKredensial(pesanError));
 
 // ----- COBA SENDIRI -----
 // a) Hapus baris JWT_SECRET dari .env lalu jalankan lagi. Perhatikan pesannya: menyebut NAMA
-//    variabel, bukan nilainya. Kembalikan setelah mencoba.
-// b) Ubah JWT_SECRET menjadi "pendek". Apa pesan errornya?
-// c) Ubah PORT menjadi abc. Lalu ubah menjadi 3000 lagi.
+//    variabel, bukan nilainya. Kembalikan setelah mencoba. (terjadi error KonfigurasiError, dan menampilkan pesan "Variabel JWT_SECRET wajib diisi)
+// b) Ubah JWT_SECRET menjadi "pendek". Apa pesan errornya? (terjadi error KonfigurasiError, dan menampilkan pesan "JWT_SECRET terlalu pendek: minimal 32 karakter acak.")
+// c) Ubah PORT menjadi abc. Lalu ubah menjadi 3000 lagi. (terjadi error KonfigurasiError, dan menampilkan pesan "Variabel PORT harus berupa angka port yang valid (1-65535).")
 // d) Pikirkan: kenapa client (React) TIDAK BOLEH memegang JWT_SECRET? (Petunjuk: apa yang terjadi
-//    pada semua kode client saat pengguna membuka halamanmu di browser?)
+//    pada semua kode client saat pengguna membuka halamanmu di browser?) (Jawaban: Karena kode client dapat dilihat oleh siapa saja yang mengakses halaman web, sehingga jika JWT_SECRET ada di sana, orang lain bisa melihat dan menyalahgunakannya untuk membuat token palsu.)
