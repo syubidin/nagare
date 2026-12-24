@@ -490,8 +490,8 @@ Mengerjakan sesuatu sampai tes lulus adalah cara kerja developer sungguhan.
 4. `null` perlu penanganan khusus sebelum membandingkan tanggal. Untuk judul, lihat
    `localeCompare` dengan opsi `sensitivity: 'base'`.
 
-**Yang kutunggu darimu:** tempelkan ke chat isi `urutkan-tugas.js` buatanmu beserta hasil
-`npm run tantangan:tes`. Aku akan meninjaunya seperti *code review* sungguhan: bukan hanya
+**Yang kutunggu darimu:** isi `urutkan-tugas.js` buatanmu beserta hasil
+`npm run tantangan:tes`. Kita akan tinjau seperti *code review* sungguhan: bukan hanya
 benar atau salah, tapi juga keterbacaan dan alternatifnya.
 
 **Saat selesai, simpan ke Git:**
@@ -529,9 +529,9 @@ menunjuk baris dan alasannya.
 
 ## 9. Cek paham dan daftar selesai
 
-### Cek paham: jawab untukku di chat dengan kata-katamu
+### Cek paham:
 
-1. Apa bedanya menjalankan JavaScript di browser dan di Node.js?
+1. Apa bedanya menjalankan JavaScript di browser dan di Node.js? 
 2. Kenapa `package-lock.json` di-commit, tapi `node_modules` tidak?
 3. Apa fungsi `"type": "module"`, dan apa yang terjadi bila dihapus?
 4. Dengan analogi koki, jelaskan kenapa `setTimeout(fn, 0)` tidak berjalan seketika.
@@ -545,16 +545,16 @@ menunjuk baris dan alasannya.
 
 ### Daftar selesai (Fase 0 tuntas bila semuanya ✓)
 
-- [ ] `node -v` menunjukkan 22 atau lebih, `npm -v` dan `git --version` jalan
-- [ ] Proyek terbuka di VS Code dan `npm install` berhasil
-- [ ] Keenam pelajaran sudah kamu tebak, jalankan, dan coba modifikasi
-- [ ] `.env` dibuat dari `.env.example`, `JWT_SECRET` terisi nilai acak, dan `git status` tidak menampilkan `.env`
-- [ ] `npm run cek:rahasia` menyatakan aman
-- [ ] `docs/CATATAN-BELAJAR.md` terisi
-- [ ] `npm run tantangan:tes` lulus semua
-- [ ] `npm run lint` bersih
-- [ ] Repositori ada di GitHub dan pull request `fase-0` sudah di-merge
-- [ ] Sepuluh pertanyaan cek paham sudah kamu jawab di chat
+- [✓] `node -v` menunjukkan 22 atau lebih, `npm -v` dan `git --version` jalan
+- [✓] Proyek terbuka di VS Code dan `npm install` berhasil
+- [✓] Keenam pelajaran sudah kamu tebak, jalankan, dan coba modifikasi
+- [✓] `.env` dibuat dari `.env.example`, `JWT_SECRET` terisi nilai acak, dan `git status` tidak menampilkan `.env`
+- [✓] `npm run cek:rahasia` menyatakan aman
+- [✓] `docs/CATATAN-BELAJAR.md` terisi
+- [✓] `npm run tantangan:tes` lulus semua
+- [✓] `npm run lint` bersih
+- [✓] Repositori ada di GitHub dan pull request `fase-0` sudah di-merge
+- [✓] Sepuluh pertanyaan cek paham sudah kamu jawab
 
 ---
 

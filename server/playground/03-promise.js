@@ -47,7 +47,7 @@ console.log(`Berurutan (waterfall): ${Date.now() - t0} ms  (300 + 300 + 300)`);
 
 t0 = Date.now();
 const [papan, anggota, tugas] = await Promise.all([
-  tunggu(300, 'papan'),
+  tunggu(900, 'papan'),
   tunggu(300, 'anggota'),
   tunggu(300, 'tugas'),
 ]);
@@ -67,6 +67,6 @@ for (const h of hasil) {
 
 // ----- COBA SENDIRI -----
 // a) Di bagian 3, ubah salah satu tunggu(300, ...) menjadi tunggu(900, ...). Berapa total waktu
-//    versi Promise.all sekarang? Kenapa?
+//    versi Promise.all sekarang? (900ms) Kenapa? (karena eksekusi dilakukan bersamaan, jadi selesainya menunggu yang paling lama)
 // b) Di bagian 4, ganti Promise.allSettled menjadi Promise.all. Apa yang terjadi? (Petunjuk:
-//    program akan error. Itu disengaja; pelajari pesannya lalu kembalikan.)
+//    program akan error. Itu disengaja; pelajari pesannya lalu kembalikan.) (karena Promise.all akan langsung menolak jika salah satu promise gagal, sehingga tidak menunggu yang lain selesai)

@@ -11,6 +11,8 @@
 // Ada dua antrean. Antrean VIP (microtask: Promise `.then` dan `await`) selalu dikosongkan dulu,
 // baru antrean biasa (timer seperti setTimeout).
 
+console.log('2. Selesai kode biasa (tapi program belum berhenti!)');
+
 console.log('1. Mulai (kode biasa, langsung dikerjakan)');
 
 setTimeout(() => {
@@ -20,8 +22,6 @@ setTimeout(() => {
 Promise.resolve().then(() => {
   console.log('3. Promise.then (antrean VIP / microtask)');
 });
-
-console.log('2. Selesai kode biasa (tapi program belum berhenti!)');
 
 // TEBAKAN dulu sebelum menjalankan: urutan angka berapa yang akan tercetak?
 // Hasil yang benar: 1, 2, 3, 4. Perhatikan dua hal:
@@ -45,7 +45,7 @@ setTimeout(() => {
   console.log('   Pelajaran: kode yang menghitung terlalu lama MEMBLOKIR semua pengguna server.');
 }, 100);
 
-const sampai = Date.now() + 500;
+const sampai = Date.now() + 2000;
 while (Date.now() < sampai) {
   // sibuk menghitung... (jangan lakukan ini di server sungguhan!)
 }
